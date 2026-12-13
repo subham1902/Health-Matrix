@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+}
+
+:root {
+  --bg-from: #fdf2f2;
+  --bg-to: #eef2ff;
+  --text-primary: #0f172a; /* slate-900 */
+  --text-secondary: #475569; /* slate-600 */
+  --surface: rgba(255, 255, 255, 0.4);
+  --border: rgba(255, 255, 255, 0.6);
+  --accent: #8b5cf6; /* violet-500 */
+  --clay-shadow-1: #cbd5e1; /* slate-300 */
+  --clay-shadow-2: #ffffff;
+}
+
+[data-theme="dark"] {
+  --bg-from: #020617; /* slate-950 */
+  --bg-to: #0f172a; /* slate-900 */
+  --text-primary: #f8fafc; /* slate-50 */
+  --text-secondary: #94a3b8; /* slate-400 */
+  --surface: rgba(30, 41, 59, 0.4); /* slate-800 */
+  --border: rgba(255, 255, 255, 0.1);
+  --accent: #a78bfa; /* violet-400 */
+  --clay-shadow-1: #020617;
+  --clay-shadow-2: #1e293b; /* slate-800 */
+}
+
+[data-theme="high-contrast"] {
+  --bg-from: #000000;
+  --bg-to: #000000;
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --surface: #000000;
+  --border: 2px solid #ffffff;
+  --accent: #ffff00;
+  --clay-shadow-1: transparent;
+  --clay-shadow-2: transparent;
+}
+
+body {
+  background: linear-gradient(to bottom right, var(--bg-from), var(--bg-to));
+  color: var(--text-primary);
+  @apply min-h-screen transition-colors duration-500 selection:bg-violet-500/40;
+}
+
+/* Glassmorphism */
+.glass {
+  @apply backdrop-blur-2xl border shadow-[0_8px_32px_0_rgba(0,0,0,0.15)];
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+/* Claymorphism */
+.clay {
+  @apply rounded-3xl transition-all duration-500;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 12px 12px 30px var(--clay-shadow-1), -12px -12px 30px var(--clay-shadow-2);
+}
+
+.clay:hover {
+  @apply scale-[1.01];
+  box-shadow: 16px 16px 40px var(--clay-shadow-1), -16px -16px 40px var(--clay-shadow-2);
+}
+
+[data-theme="high-contrast"] .glass,
+[data-theme="high-contrast"] .clay {
+  border: 2px solid #ffffff;
+  box-shadow: none;
+}
+
+.news-card {
+  @apply transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)];
+}
+
+.news-card:hover {
+  @apply scale-[1.03] shadow-[0_20px_50px_rgba(0,0,0,0.3)] brightness-110;
+}
+
+.clay-button {
+  @apply rounded-2xl transition-all duration-300;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 6px 6px 15px var(--clay-shadow-1), -6px -6px 15px var(--clay-shadow-2);
+}
+
+.clay-button:hover {
+  box-shadow: 10px 10px 25px var(--clay-shadow-1), -10px -10px 25px var(--clay-shadow-2);
+  @apply brightness-105;
+}
+
+.clay-button:active {
+  box-shadow: inset 4px 4px 10px var(--clay-shadow-1), inset -4px -4px 10px var(--clay-shadow-2);
+  @apply brightness-95;
+}
+
+[data-theme="high-contrast"] .clay-button {
+  border: 2px solid #ffffff;
+  box-shadow: none;
+}
+
+[data-theme="high-contrast"] .clay-button:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-secondary);
+  @apply opacity-30 rounded-full hover:opacity-50 transition-all;
+}
+
+.editorial-label {
+  @apply text-[10px] tracking-[0.2em] uppercase font-bold;
+  color: var(--text-secondary);
+}
+
+.editorial-title {
+  @apply font-serif italic tracking-tighter;
+  color: var(--text-primary);
+}
