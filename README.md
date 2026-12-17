@@ -11,7 +11,7 @@
 
 # Health Matrix — Integrative Health & Medication Safety Platform
 
-**Health Matrix** is an AI-assisted integrative health and medication safety workspace built with React 19, TypeScript, Express, and Gemini AI. It helps users compare **Allopathy**, **Homeopathy**, and **Ayurveda / Herbal** approaches side by side while checking for potential contraindications between active medications and complementary remedies.
+**Health Matrix** is an AI-assisted integrative health and medication safety workspace built with React 19, TypeScript, Vite, and Gemini AI. It helps users compare **Allopathy**, **Homeopathy**, and **Ayurveda / Herbal** approaches side by side while checking for potential contraindications between active medications and complementary remedies.
 
 > **Educational & Informational Use:** Health Matrix is a decision-support exploration tool and does not replace licensed medical advice or clinical diagnosis.
 
@@ -46,7 +46,6 @@
 
 - **Frontend:** React 19, TypeScript, Vite 6, Tailwind CSS v4, Motion, Lucide React, Recharts
 - **AI & Grounding:** `@google/genai` (Gemini API + Google Search grounding)
-- **Server:** Express, dotenv
 
 ---
 
